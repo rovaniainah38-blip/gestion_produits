@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox fx:id="mainContainer" prefHeight="700.0" prefWidth="1100.0" stylesheets="@/view/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ProduitController">
+    <children>
+
+        <VBox spacing="20.0" styleClass="sidebar" prefHeight="700.0">
+            <children>
+                <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="brand">
+                    <children>
+                        <StackPane styleClass="logo-badge-sm">
+                            <children>
+                                <Label text="GP" styleClass="logo-text-sm"/>
+                            </children>
+                        </StackPane>
+                        <VBox>
+                            <children>
+                                <Label text="Cours Java" styleClass="brand-title"/>
+                                <Label text="JavaFX • Produits" styleClass="brand-sub"/>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <Separator opacity="0.2"/>
+
+                <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <HBox fx:id="navProduits" spacing="12.0" alignment="CENTER_LEFT"
+                              styleClass="nav-item, nav-item--active" onMouseClicked="#handleAfficherProduits">
+                            <children>
+                                <Label text="📦" styleClass="nav-icon"/>
+                                <Label text="Produits" styleClass="nav-label"/>
+                            </children>
+                        </HBox>
+
+                        <HBox fx:id="navStats" spacing="12.0" alignment="CENTER_LEFT" styleClass="nav-item"
+                              onMouseClicked="#handleAfficherStats">
+                            <children>
+                                <Label text="📊" styleClass="nav-icon"/>
+                                <Label text="Statistiques" styleClass="nav-label"/>
+                            </children>
+                        </HBox>
+
+                        <HBox spacing="12.0" alignment="CENTER_LEFT" styleClass="nav-item"
+                              onMouseClicked="#handleToggleTheme">
+                            <children>
+                                <Label text="🌓" styleClass="nav-icon"/>
+                                <Label text="Changer de Mode" styleClass="nav-label"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+
+        <StackPane HBox.hgrow="ALWAYS">
+            <children>
+
+                <VBox fx:id="viewProduits" spacing="24.0" styleClass="content">
+                    <children>
+                        <HBox alignment="CENTER_LEFT">
+                            <children>
+                                <VBox>
+                                    <children>
+                                        <Label text="Gestion des Produits" styleClass="page-title"/>
+                                        <Label text="Gerez le stock et la disponibilite de vos articles"
+                                               styleClass="page-subtitle"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <GridPane hgap="20.0" styleClass="stat-row">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                            </columnConstraints>
+                            <children>
+                                <VBox styleClass="stat-card, stat-card--total" GridPane.columnIndex="0">
+                                    <children>
+                                        <Label text="Total produits" styleClass="stat-label"/>
+                                        <Label fx:id="lblTotal" text="0" styleClass="stat-value"/>
+                                        <Label text="articles enregistres" styleClass="stat-foot"/>
+                                    </children>
+                                </VBox>
+                                <VBox styleClass="stat-card, stat-card--married" GridPane.columnIndex="1">
+                                    <children>
+                                        <Label text="Disponibles" styleClass="stat-label"/>
+                                        <Label fx:id="lblDispo" text="0" styleClass="stat-value"/>
+                                        <Label text="en vente active" styleClass="stat-foot"/>
+                                    </children>
+                                </VBox>
+                                <VBox styleClass="stat-card, stat-card--single" GridPane.columnIndex="2">
+                                    <children>
+                                        <Label text="Rupture de Stock" styleClass="stat-label"/>
+                                        <Label fx:id="lblRupture" text="0" styleClass="stat-value"/>
+                                        <Label text="quantite egale a 0" styleClass="stat-foot"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </GridPane>
+
+                        <HBox spacing="24.0" VBox.vgrow="ALWAYS">
+                            <children>
+                                <VBox spacing="12.0" styleClass="table-card" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" styleClass="table-toolbar">
+                                            <children>
+                                                <Label text="Liste des articles" styleClass="table-count"/>
+                                                <Pane HBox.hgrow="ALWAYS"/>
+                                                <Button onAction="#refreshTable" styleClass="ghost-btn"
+                                                        text="🔄 Actualiser"/>
+                                            </children>
+                                        </HBox>
+                                        <TableView fx:id="tableProduits" VBox.vgrow="ALWAYS">
+                                            <columns>
+                                                <TableColumn fx:id="colId" prefWidth="60.0" text="ID"/>
+                                                <TableColumn fx:id="colNom" prefWidth="220.0" text="Nom du Produit"/>
+                                                <TableColumn fx:id="colPrix" prefWidth="110.0" text="Prix ($)"/>
+                                                <TableColumn fx:id="colStock" prefWidth="100.0" text="Stock"/>
+                                                <TableColumn fx:id="colDispo" prefWidth="120.0" text="Disponibilite"/>
+                                            </columns>
+                                        </TableView>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="16.0" styleClass="form-card">
+                                    <children>
+                                        <VBox spacing="4.0">
+                                            <children>
+                                                <Label text="Nouveau produit" styleClass="form-title"/>
+                                                <Label text="Remplissez les champs puis enregistrez."
+                                                       styleClass="form-hint"/>
+                                            </children>
+                                        </VBox>
+
+                                        <VBox spacing="12.0" VBox.vgrow="ALWAYS">
+                                            <children>
+                                                <VBox spacing="6.0">
+                                                    <children>
+                                                        <Label text="Nom du produit" styleClass="form-label"/>
+                                                        <TextField fx:id="txtNom" promptText="Ex : Ordinateur Portable"
+                                                                   styleClass="form-input"/>
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="6.0">
+                                                    <children>
+                                                        <Label text="Prix ($)" styleClass="form-label"/>
+                                                        <TextField fx:id="txtPrix" promptText="Ex : 1200.50"
+                                                                   styleClass="form-input"/>
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="6.0">
+                                                    <children>
+                                                        <Label text="Quantite en stock" styleClass="form-label"/>
+                                                        <TextField fx:id="txtStock" promptText="Ex : 15"
+                                                                   styleClass="form-input"/>
+                                                    </children>
+                                                </VBox>
+                                                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="switch-row">
+                                                    <children>
+                                                        <CheckBox fx:id="chkDispo" mnemonicParsing="false"
+                                                                  selected="true" styleClass="switch-label"
+                                                                  text="Disponible en vente"/>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+
+                                        <VBox spacing="10.0">
+                                            <children>
+                                                <Button fx:id="btnAjouter" maxWidth="1.7976931348623157E308" onAction="#handleAjouter" styleClass="primary-btn-sm" text="Enregistrer"/>
+
+                                                <HBox spacing="10.0">
+                                                    <children>
+                                                        <Button fx:id="btnModifier" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" onAction="#handleModifier" styleClass="ghost-btn-wide" text="Modifier"/>
+                                                        <Button fx:id="btnSupprimer" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" onAction="#handleSupprimer" styleClass="danger-btn" text="Supprimer"/>
+                                                    </children>
+                                                </HBox>
+
+                                                <Button fx:id="btnVider" maxWidth="1.7976931348623157E308" onAction="#handleVider" styleClass="ghost-btn-wide" text="Annuler"/>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <VBox fx:id="viewStats" spacing="24.0" styleClass="content" visible="false">
+                    <children>
+                        <VBox>
+                            <children>
+                                <Label text="Analyse des Statistiques" styleClass="page-title"/>
+                                <Label text="Visualisation graphique de l'etat des stocks reels"
+                                       styleClass="page-subtitle"/>
+                            </children>
+                        </VBox>
+                        <VBox styleClass="table-card" VBox.vgrow="ALWAYS" alignment="CENTER">
+                            <children>
+                                <BarChart fx:id="barChartStock" title="Niveau des Stocks par Produit"
+                                          VBox.vgrow="ALWAYS">
+                                    <xAxis>
+                                        <CategoryAxis label="Produits" side="BOTTOM"/>
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis label="Quantite en Stock" side="LEFT"/>
+                                    </yAxis>
+                                </BarChart>
+                            </children>
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+                            </padding>
+                        </VBox>
+                    </children>
+                </VBox>
+
+            </children>
+        </StackPane>
+    </children>
+</HBox>
